@@ -34,3 +34,6 @@ runtime/README.TEST_ONLY.md 참조. 별도 승인 전 GPU 임대·Docker 이미�
 
 ## Wine 대체 실행 검증
 [검증 기록](evidence/wine-retry-20261205.TEST_ONLY.md) — 네트워크 차단 및 기존 보안 조건에서 자체 Windows 게임 창 생성 성공. Proton 및 실제 스트리밍 검증은 별도.
+
+## Next-day TEST_ONLY setup
+[Setup guide](SETUP.TEST_ONLY.md) | [Validation](evidence/setup-reproduction-20261205.TEST_ONLY.md)
