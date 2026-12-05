@@ -31,3 +31,6 @@ runtime/README.TEST_ONLY.md 참조. 별도 승인 전 GPU 임대·Docker 이미�
 
 ## Proton 실행 환경 검증
 [검증 기록](evidence/proton-runtime-20261205.TEST_ONLY.md) — UMU/GE-Proton 설치 및 Steam 런타임 무결성 통과. Docker 내부 user namespace 권한 문제로 실제 게임 실행 실패. 보안 설정은 완화하지 않음.
+
+## Wine 대체 실행 검증
+[검증 기록](evidence/wine-retry-20261205.TEST_ONLY.md) — 네트워크 차단 및 기존 보안 조건에서 자체 Windows 게임 창 생성 성공. Proton 및 실제 스트리밍 검증은 별도.

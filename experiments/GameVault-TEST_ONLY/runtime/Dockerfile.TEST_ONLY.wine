@@ -1,0 +1,7 @@
+# TEST_ONLY — standalone Wine compatibility experiment, not Proton or production
+FROM ghcr.io/selkies-project/selkies/desktop@sha256:e15f7c87a37c9dc96fe406150faf9faa82612ecb8aa42ab7cb1501aec4526e0d
+USER root
+RUN set -eux; apt-get update; apt-get install -y --no-install-recommends wine=10.0~repack-12ubuntu1 wine64=10.0~repack-12ubuntu1; rm -rf /var/lib/apt/lists/*; wine --version
+RUN set -eux; mkdir -p /usr/share/wine/mono; curl -fsSL --retry 2 https://dl.winehq.org/wine/wine-mono/9.4.0/wine-mono-9.4.0-x86.msi -o /usr/share/wine/mono/wine-mono-9.4.0-x86.msi; sha256sum /usr/share/wine/mono/wine-mono-9.4.0-x86.msi
+LABEL gamevault.test-only.wine="true"
+USER 1000
