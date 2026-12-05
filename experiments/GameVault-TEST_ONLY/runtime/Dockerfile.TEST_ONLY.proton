@@ -1,0 +1,19 @@
+# TEST_ONLY — not for production; pinned local experiment image
+FROM ghcr.io/selkies-project/selkies/desktop@sha256:e15f7c87a37c9dc96fe406150faf9faa82612ecb8aa42ab7cb1501aec4526e0d
+USER root
+RUN set -eux; \
+    curl -fsSL --retry 2 https://github.com/Open-Wine-Components/umu-launcher/releases/download/1.4.4/python3-umu-launcher_1.4.4-1_amd64_ubuntu-resolute.deb -o /tmp/python-umu.deb; \
+    curl -fsSL --retry 2 https://github.com/Open-Wine-Components/umu-launcher/releases/download/1.4.4/umu-launcher_1.4.4-1_all_ubuntu-resolute.deb -o /tmp/umu.deb; \
+    echo '5ec92ee8b2f3066d927d573cb485759dd96c3bdf73d25b0a39ec110fb974b502  /tmp/python-umu.deb' | sha256sum -c -; \
+    echo '8d11aa5bf0edaa988a4cbb04a1414a3d2249128913e6130e6a2a8528c9ef31b1  /tmp/umu.deb' | sha256sum -c -; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends /tmp/python-umu.deb /tmp/umu.deb; \
+    rm -rf /var/lib/apt/lists/* /tmp/python-umu.deb /tmp/umu.deb; \
+    umu-run --version
+RUN set -eux; \
+    curl -fsSL --retry 2 https://github.com/GloriousEggroll/proton-ge-custom/releases/download/GE-Proton11-16/GE-Proton11-16-x86_64.tar.gz -o /tmp/ge.tar.gz; \
+    echo 'dc417e33fe61216e69bae03bea13cc0dba6296909c4ebfd8b165ce62f01cdf6d  /tmp/ge.tar.gz' | sha256sum -c -; \
+    mkdir -p /opt/proton; tar -xzf /tmp/ge.tar.gz -C /opt/proton --strip-components=1; \
+    rm /tmp/ge.tar.gz; test -f /opt/proton/proton
+LABEL gamevault.test-only.proton="true"
+USER 1000
