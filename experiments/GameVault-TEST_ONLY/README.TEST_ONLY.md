@@ -1,0 +1,24 @@
+# GameVault TEST_ONLY — 운영 배포 금지
+
+기존 모의 구현과 독립된 실험 코드입니다. 별도 외부 계정, GPU, 웹 공개, 기존 앱 변경 없이 준비 단계를 검증합니다. 실제 Selkies/Proton 영상 연결은 아직 미완료입니다.
+
+## 무료 로컬 검증
+Python 3.11 이상, 외부 패키지 불필요. 이 폴더에서:
+```sh
+python -m unittest discover -s . -p 'test_*TEST_ONLY.py' -v
+python control_TEST_ONLY.py --help
+```
+테스트는 임시 디렉터리만 사용하며 Docker/GPU/API를 호출하지 않습니다.
+
+## 자체 소유 테스트 게임으로 제어 흐름 실행
+Linux/macOS:
+```sh
+GAMEVAULT_TEST_ONLY=1 python control_TEST_ONLY.py --zip /absolute/own-game.zip --entry Game.exe --owned-fixture --capacity 2
+```
+Windows PowerShell에서는 먼저 `$env:GAMEVAULT_TEST_ONLY = '1'` 설정. 출력된 localhost 초대 링크를 독립 브라우저에서 열면 세션 상태 및 대기열을 확인할 수 있습니다. 실제 영상 대신 TEST_ONLY 제어 흐름임을 명시합니다. Ctrl+C 후 임시 빌드 삭제. 서버는 오직 127.0.0.1에 바인딩합니다. 관리자 토큰과 초대 링크를 공개하지 마십시오.
+
+## 실제 실행 준비
+runtime/README.TEST_ONLY.md 참조. 별도 승인 전 GPU 임대·Docker 이미지 다운로드·외부 연결 금지. 실행 이미지 digest 및 실제 Selkies 기능 차단 검증 전 제어 서버를 외부에 노출하지 않습니다. 현재 Docker 계획 생성만 구현되어 있습니다.
+
+설계: [개정 상세 명세](GameVault_TEST_ONLY_implementation_spec.md).
+정리: 이 디렉터리만 제거. 기존 앱과 의존성 파일에는 변경 없음. 실제 고객 파일을 사용하지 않습니다.

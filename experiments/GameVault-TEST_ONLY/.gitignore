@@ -1,0 +1,11 @@
+# TEST_ONLY — local experiment state only
+__pycache__/
+*.pyc
+.lab-TEST_ONLY/
+*.zip
+*.exe
+*.key
+*.pem
+*.log
+runtime/approved-image.TEST_ONLY.env
+evidence/local-TEST_ONLY/
